@@ -33,9 +33,9 @@ export const kavoshNdcg: Record<NoiseKind, { bm25: number[]; hybrid: number[]; m
  * The GloVe notebook saved only accuracy under noise, so GloVe is accuracy throughout
  * (its clean F1 is 0.8569). The figure says so.
  */
-export const embeddingLevels = [0, 10, 30] as const;
+export const embeddingLevels = [0, 10, 30, 50] as const;
 export const embeddingF1: Record<NoiseKind, { bert: number[]; glove: number[]; fasttext: number[] }> = {
-  char: { bert: [0.9115, 0.897, 0.86], glove: [0.8536, 0.8443, 0.8225], fasttext: [0.8819, 0.877, 0.8581] },
-  dropout: { bert: [0.9115, 0.9034, 0.8806], glove: [0.8536, 0.8477, 0.8251], fasttext: [0.8819, 0.8773, 0.8616] },
-  oov: { bert: [0.9115, 0.8977, 0.8293], glove: [0.8536, 0.8461, 0.8192], fasttext: [0.8819, 0.8781, 0.862] },
+  char: { bert: [0.9115, 0.897, 0.86, 0.8133], glove: [0.8536, 0.8443, 0.8225, 0.7677], fasttext: [0.8819, 0.877, 0.8581, 0.834] },
+  dropout: { bert: [0.9115, 0.9034, 0.8806, 0.8465], glove: [0.8536, 0.8477, 0.8251, 0.7936], fasttext: [0.8819, 0.8773, 0.8616, 0.8372] },
+  oov: { bert: [0.9115, 0.8977, 0.8293, 0.7241], glove: [0.8536, 0.8461, 0.8192, 0.7599], fasttext: [0.8819, 0.8781, 0.862, 0.8349] },
 };

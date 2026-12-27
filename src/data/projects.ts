@@ -139,9 +139,9 @@ export const projects: readonly Project[] = [
     outcomes: [
       { value: "91.1%", label: "Accuracy of BERT on clean reviews, the best of the three", source: "25,000 test reviews" },
       {
-        value: "0.862 vs 0.829",
-        label: "F1 of FastText and BERT once 30% of the words are unfamiliar",
-        source: "Results table in the repository",
+        value: "0.83 vs 0.72",
+        label: "F1 of FastText and BERT once half the words are unfamiliar",
+        source: "Notebook output in the repository",
       },
     ],
     caveat: "One dataset, one task and one random seed. Training length also differed: 1 epoch for GloVe, 10 for FastText and 3 for BERT. The ranking may differ on other text.",

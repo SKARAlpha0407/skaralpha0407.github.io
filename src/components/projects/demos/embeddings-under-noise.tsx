@@ -53,7 +53,7 @@ export default function Demo() {
       series={series}
       levels={embeddingLevels}
       scores={embeddingF1}
-      axis={{ from: 0.8, to: 0.92, ticks: [0.8, 0.84, 0.88, 0.92] }}
+      axis={{ from: 0.7, to: 0.95, ticks: [0.7, 0.75, 0.8, 0.85, 0.9, 0.95] }}
       start={{ kind: "oov", index: 1 }}
       finding={finding}
       caption="Measured on 25,000 IMDb test reviews. BERT and FastText are F1. GloVe is accuracy, because its F1 under noise was not saved."
