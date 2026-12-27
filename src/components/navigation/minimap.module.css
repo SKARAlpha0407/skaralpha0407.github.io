@@ -1,0 +1,103 @@
+.minimap { width: 9.375rem; }
+.opening { pointer-events: none; }
+.plan {
+  position: relative;
+  aspect-ratio: 160 / 200;
+  pointer-events: auto;
+}
+
+.unit { transition: transform 480ms var(--ease-out-expo), opacity 200ms, visibility 0s; transform-origin: 0 100%; }
+.unit[data-hidden="true"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-60%) scale(0.86);
+  transition: transform 320ms var(--ease-move), opacity 200ms, visibility 0s 320ms;
+}
+
+/* the folded map: an arch small enough to live in the page margin */
+.tab {
+  position: fixed;
+  left: max(0.125rem, calc((var(--gutter) - 2.75rem) / 2));
+  bottom: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 3.75rem;
+  padding-top: 0.5rem;
+  clip-path: url(#jharokha);
+  background: var(--color-marigold);
+  color: var(--color-ink-950);
+  transition: transform 420ms var(--ease-out-expo) 120ms, visibility 0s, background-color 160ms;
+}
+.tab[data-hidden="true"] { visibility: hidden; transform: translateY(130%); transition: transform 200ms var(--ease-move), visibility 0s 200ms; }
+.tab svg { width: 1.375rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.tab circle { fill: currentColor; stroke: none; }
+.tab:focus-visible { outline: none; background: var(--color-cream); }
+.tab:focus-visible svg { outline: 3px solid var(--color-ink-950); outline-offset: 3px; }
+@media (hover: hover) { .tab:hover { background: var(--color-cream); } }
+
+.stop { position: absolute; width: 0; height: 0; }
+.link {
+  position: absolute;
+  inset: -0.9375rem;
+  border-radius: 50%;
+}
+/* a cream ring for the pointer and the keyboard alike */
+.link::before {
+  content: "";
+  position: absolute;
+  inset: 0.125rem;
+  border: 2px solid var(--color-cream);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 260ms var(--ease-out-expo), opacity 120ms;
+}
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  z-index: 1;
+  padding: 0.3rem 0.6rem;
+  background: var(--color-cream);
+  color: var(--color-ink-950);
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 6px);
+  transition: transform 260ms var(--ease-out-expo), opacity 120ms;
+}
+.link:focus-visible { outline-color: var(--color-cream); outline-offset: 0; border-radius: 50%; }
+.link:focus-visible .label { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) {
+  .link:hover::before { opacity: 1; transform: none; }
+  .link:hover .label { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* the sign under the window: where you are, always in words */
+.sign {
+  position: relative;
+  padding: 0.3rem 0.75rem 0.45rem;
+  background: var(--color-ink-950);
+  color: var(--color-cream);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.tools {
+  display: flex;
+  justify-content: space-between;
+  width: 9.375rem;
+  padding-left: 0.75rem;
+  border-top: 1px solid var(--hairline);
+  background: var(--color-ink-950);
+}
+.fold { display: grid; place-items: center; width: 1.75rem; min-height: 2.75rem; }
+.fold svg { width: 0.875rem; fill: none; stroke: currentColor; stroke-width: 2.4; }
+.fold:focus-visible, .tools button:focus-visible { outline-offset: -3px; }
+@media (hover: hover) { .fold:hover { color: var(--color-marigold); } }

@@ -1,0 +1,53 @@
+.clock {
+  display: grid;
+  grid-template-columns: auto auto 4.9rem;
+  align-items: center;
+  column-gap: 0.5rem;
+  font-family: var(--font-hud);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.time { font-weight: 700; font-size: 1.25rem; }
+.label { font-weight: 600; font-size: 1rem; color: var(--color-cream-dim); }
+
+/* A moon-phase watch, but the opening is a jharokha. */
+.window {
+  position: relative;
+  display: block;
+  width: 1.75rem;
+  height: 2.125rem;
+  overflow: clip;
+  clip-path: url(#jharokha);
+}
+.sky {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 4.125rem;
+  height: 4.125rem;
+  margin-left: -2.0625rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 65.5% 23.2%, var(--color-cream) 0 7.4%, transparent 8.2%),
+    radial-gradient(circle at 37.4% 73.1%, var(--color-ink-700) 0 5.6%, transparent 6.4%),
+    radial-gradient(circle at 34.5% 76.8%, var(--color-cream) 0 7.4%, transparent 8.2%),
+    radial-gradient(circle at 78% 68%, var(--color-cream) 0 1.2%, transparent 2%),
+    radial-gradient(circle at 69% 82%, var(--color-cream) 0 0.9%, transparent 1.7%),
+    radial-gradient(circle at 84% 58%, var(--color-cream) 0 0.9%, transparent 1.7%),
+    radial-gradient(circle at 56% 88%, var(--color-cream) 0 1.2%, transparent 2%),
+    radial-gradient(circle at 15% 55%, var(--color-cream) 0 1.2%, transparent 2%),
+    radial-gradient(circle at 21% 41%, var(--color-cream) 0 0.9%, transparent 1.7%),
+    conic-gradient(from 30deg, var(--color-marigold), var(--color-coral) 22deg, var(--color-gulabi) 48deg, var(--color-violet) 76deg, var(--color-ink-700) 104deg, var(--color-ink-700) 256deg, var(--color-violet) 284deg, var(--color-gulabi) 312deg, var(--color-coral) 338deg, var(--color-marigold));
+}
+
+@media (max-width: 359px) {
+  .clock { grid-template-columns: auto auto; }
+  .label { display: none; }
+}
+@media (min-width: 1024px) {
+  .clock { grid-template-columns: auto 6rem; column-gap: 0.75rem; }
+  .window { grid-row: 1 / 3; width: 2.25rem; height: 2.75rem; }
+  .sky { width: 5.25rem; height: 5.25rem; margin-left: -2.625rem; }
+  .time { font-size: 1.625rem; align-self: end; }
+  .label { font-size: 1.0625rem; align-self: start; margin-top: 0.125rem; }
+}

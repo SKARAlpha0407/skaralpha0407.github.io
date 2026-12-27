@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Design tokens. Sampled from one evening in Jaipur, the Pink City:
+   sandstone walls, marigold sun, lake water, neon after dark.
+   --------------------------------------------------------------- */
+@theme {
+  --color-ink-950: #12081c;
+  --color-ink-900: #1a0d27;
+  --color-ink-800: #261236;
+  --color-ink-700: #3a1c4e;
+  --color-cream: #fff1e0;
+  --color-cream-dim: #dcc8cb;
+  --color-mute: #b79db3;
+  --color-gulabi: #ff4f8b;
+  --color-coral: #ff7a59;
+  --color-marigold: #ffb545;
+  --color-lake: #4fd8d2;
+  --color-violet: #9a7bff;
+  --color-wall: #f4a48f;
+  --color-wall-light: #ffc9b5;
+  --color-wall-deep: #c4513f;
+
+  --font-display: var(--font-rozha), "Rozha One", "Times New Roman", serif;
+  --font-body: var(--font-mukta), "Mukta", system-ui, sans-serif;
+  --font-hud: var(--font-rajdhani), "Rajdhani", "Arial Narrow", sans-serif;
+
+  --text-hud: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --text-title: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  --text-headline: clamp(2.5rem, 1.6rem + 4.2vw, 5.75rem);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+:root {
+  --sunset: linear-gradient(96deg, var(--color-marigold), var(--color-coral) 34%, var(--color-gulabi) 68%, var(--color-violet));
+  --hairline: rgb(255 241 224 / 0.18);
+  --gutter: clamp(1.25rem, 4.5vw, 5.5rem);
+  --section-y: clamp(6rem, 13vw, 13rem);
+  --z-scene: 0;
+  --z-content: 1;
+  --z-hud: 40;
+  --z-intro: 60;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink-950);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-gulabi) var(--color-ink-950);
+  }
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: clip; }
+
+  body {
+    background: var(--color-ink-950);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { text-wrap: balance; font-weight: 400; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-gulabi); color: var(--color-ink-950); }
+
+  :focus-visible {
+    outline: 3px solid var(--color-marigold);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+  .on-wall :focus-visible { outline-color: var(--color-ink-950); }
+
+  /* keep focused controls clear of the fixed top bar */
+  :where(a, button, input, select, textarea, summary) { scroll-margin-block: 6rem 1.5rem; }
+
+  a, button { touch-action: manipulation; }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  .shell { width: 100%; padding-inline: var(--gutter); margin-inline: auto; max-width: 1760px; }
+  .display { font-family: var(--font-display); line-height: 0.95; letter-spacing: -0.015em; }
+  .hud { font-family: var(--font-hud); font-weight: 600; font-size: var(--text-hud); line-height: 1.25; font-variant-numeric: tabular-nums; }
+  /* room for descenders inside the line masks of data-split headlines */
+  .split-line-mask { padding-bottom: 0.24em; margin-bottom: -0.24em; }
+
+  .text-sunset { background: var(--sunset); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.08em; margin-block: -0.08em; }
+
+  /* The jharokha: the cusped window arch of Jaipur's walls. The one signature
+     shape on the site. Defined in <ArchDefs/> as an objectBoundingBox clip. */
+  .clip-arch { clip-path: url(#jharokha); }
+  .clip-arch-wide { clip-path: url(#jharokha-wide); }
+
+  .glass {
+    position: relative;
+    background: rgb(26 13 39 / 0.58);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    box-shadow: 0 10px 34px rgb(8 2 14 / 0.42), inset 0 1px 0 rgb(255 241 224 / 0.26), inset 0 -1px 0 rgb(8 2 14 / 0.4);
+  }
+  @supports not (backdrop-filter: blur(1px)) { .glass { background: rgb(26 13 39 / 0.94); } }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--color-ink-900); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Reduced motion comes from the OS or from the site's own motion switch.
+   0.01ms, not 0s, so transitionend and animationend still fire. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .keep-fade { transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease !important; }
+}
+html[data-motion="off"] :is(*, *::before, *::after) {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+html[data-motion="off"] .keep-fade { transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease !important; }

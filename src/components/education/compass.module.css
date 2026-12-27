@@ -1,0 +1,7 @@
+.compass { stroke: none; }
+.steel { fill: var(--color-ink-950); }
+.brass { fill: var(--color-marigold); stroke: var(--color-ink-950); stroke-width: 1.6; }
+.rod { stroke: var(--color-ink-950); fill: none; }
+.shine { fill: var(--paper); }
+.shineLine { stroke: var(--paper); stroke-width: 1.1; fill: none; }
+.knurl { stroke: var(--color-ink-950); stroke-width: 1.1; fill: none; }

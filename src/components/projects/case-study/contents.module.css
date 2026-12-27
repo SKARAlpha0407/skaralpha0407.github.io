@@ -1,0 +1,53 @@
+/* Same ink plate and height as the clock and menu, so once docked they read as one bar. */
+.contents { display: none; }
+
+/* On touch screens the bar also holds the way back, so the list needs a wider window there. */
+@media (min-width: 1024px) and (pointer: fine), (min-width: 1360px) {
+  .contents {
+    position: sticky;
+    top: 1.25rem;
+    z-index: calc(var(--z-hud) - 1);
+    display: block;
+    width: fit-content;
+    height: 4rem;
+    margin-inline: auto;
+    padding-inline: clamp(0.25rem, 0.8vw, 0.75rem);
+    background: var(--color-ink-950);
+    box-shadow: inset 0 0 0 1px var(--hairline);
+    color: var(--color-cream);
+  }
+  .contents ul { display: flex; height: 100%; }
+  .contents a {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    height: 100%;
+    padding-inline: clamp(0.375rem, 0.72vw, 0.75rem);
+    font-family: var(--font-hud);
+    font-weight: 700;
+    font-size: 1.0625rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .contents span { transform: translateY(0); transition: transform 320ms var(--ease-out-expo), color 160ms; }
+  /* the marker: a window that rises behind the part being read */
+  .contents a::before {
+    content: "";
+    position: absolute;
+    inset: 0.375rem 0 1px;
+    z-index: -1;
+    background: var(--accent);
+    clip-path: url(#jharokha-wide);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+  .contents a[aria-current]::before { transform: none; }
+  .contents a[aria-current] span { color: var(--color-ink-950); transform: translateY(0.375rem); }
+  .contents a:focus-visible { outline-offset: -4px; }
+}
+@media (hover: hover) {
+  .contents a:not([aria-current]):hover span { color: var(--accent); }
+}
+@media print { .contents { display: none; } }

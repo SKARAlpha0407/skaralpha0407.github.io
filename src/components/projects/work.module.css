@@ -1,0 +1,493 @@
+/* Work: windows in one sandstone wall, seen from the street after dark.
+   Scene measurements are in cqw (hundredths of the stage width) and --sh (scene
+   height), so the type, the arches and the scroll distance all scale together. */
+
+.section {
+  position: relative;
+  background: var(--color-ink-950);
+  overflow: clip;
+  --slab: clamp(10px, 1vw, 18px);
+}
+
+.stage {
+  container-type: inline-size;
+  overflow: clip;
+}
+
+/* ---------- opening ---------- */
+.intro {
+  padding: var(--section-y) var(--gutter) clamp(3rem, 8vw, 6rem);
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+}
+.headline {
+  font-size: var(--text-headline);
+  max-width: 13ch;
+}
+.introNote {
+  display: grid;
+  gap: 1.75rem;
+  justify-items: start;
+  max-width: 34ch;
+}
+
+/* ---------- the window: arches inside arches ---------- */
+.window {
+  --band: clamp(10px, 1.45vw, 26px);
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(100deg, var(--color-wall-deep), color-mix(in oklab, var(--color-wall-deep) 84%, var(--color-ink-900)));
+}
+.lip,
+.shadow,
+.opening {
+  position: absolute;
+  inset: var(--band) var(--band) -14px;
+}
+.lip { background: linear-gradient(100deg, var(--color-wall-light), var(--color-wall) 45%, var(--color-coral)); }
+.shadow {
+  inset: calc(var(--band) * 2) calc(var(--band) * 1.9) 0;
+  background: var(--color-ink-950);
+}
+.opening {
+  --in-x: calc(var(--band) * 2.18);
+  --in-y: calc(var(--band) * 2.32);
+  inset: var(--in-y) var(--in-x) 0;
+}
+/* overscan, so the artwork can slide without showing an edge: scroll moves it by a
+   share of its size, the pointer by up to 26px */
+.art {
+  position: absolute;
+  inset: min(-7%, -28px) min(-12%, -28px);
+}
+.light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  aspect-ratio: 1;
+  margin: -60% 0 0 -60%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--color-marigold) 62%, transparent), color-mix(in oklab, var(--color-coral) 24%, transparent) 46%, transparent);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-move);
+  pointer-events: none;
+}
+.depth:has(:focus-visible) .light { opacity: 1; }
+@media (hover: hover) {
+  .sceneWindow:hover .light,
+  .tool:hover .light { opacity: 1; }
+  .sceneWindow { cursor: pointer; }
+}
+
+/* ---------- a scene ---------- */
+.scene {
+  --sh: 118cqw;
+  position: relative;
+  padding-bottom: clamp(5rem, 18vw, 8rem);
+}
+.view {
+  position: relative;
+  height: var(--sh);
+}
+.sceneWindow {
+  position: absolute;
+  left: var(--wx);
+  top: var(--wy);
+  width: var(--ww);
+  height: var(--wh);
+}
+/* the scene's own coordinates again, from inside the window */
+.copy {
+  position: absolute;
+  width: 100cqw;
+  height: var(--sh);
+  pointer-events: none;
+  user-select: none;
+}
+.copyOnStone {
+  left: calc(var(--wx) * -1);
+  top: calc(var(--wy) * -1);
+}
+.copyInOpening {
+  left: calc((var(--wx) + var(--in-x)) * -1);
+  top: calc((var(--wy) + var(--in-y)) * -1);
+}
+.title {
+  position: absolute;
+  left: var(--tx);
+  top: var(--ty);
+  font-size: var(--ts);
+  line-height: 0.92;
+  white-space: nowrap;
+  color: var(--color-cream);
+}
+/* quiets the artwork behind the letters, and only there */
+.copyInOpening::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: calc(var(--ty) - var(--ts) * 0.35);
+  height: calc(var(--ts) * var(--rows, 1) * 0.92 + var(--ts) * 0.8);
+  background: linear-gradient(transparent, rgb(from var(--color-ink-900) r g b / var(--quiet, 0.3)) 32% 72%, transparent);
+}
+.copyOnStone .title { color: var(--color-ink-950); }
+.line { display: block; }
+.line + .line { margin-left: var(--t2, 0); }
+
+.lead {
+  --wx: 17cqw;
+  --wy: 0cqw;
+  --ww: 79cqw;
+  --wh: 118cqw;
+  --tx: 4.5cqw;
+  --ty: 34cqw;
+  --ts: 26.5cqw;
+}
+.through {
+  --sh: 116cqw;
+  --wx: 12cqw;
+  --wy: 0cqw;
+  --ww: 76cqw;
+  --wh: 116cqw;
+  --tx: 4.5cqw;
+  --ty: 34cqw;
+  --ts: 16cqw;
+  --t2: 4cqw;
+  --rows: 2;
+  --quiet: 0.66;
+}
+
+/* the slab the window stands on, with the measured result cut into it */
+.sill {
+  --slab-colour: var(--color-gulabi);
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  width: calc(100cqw - 2.5cqw);
+  padding: 1.1rem 1.25rem 1.2rem var(--gutter);
+  color: var(--color-ink-950);
+  background: var(--slab-colour);
+  box-shadow: 0 var(--slab) 0 color-mix(in oklab, var(--slab-colour) 55%, var(--color-ink-950));
+}
+.through .sill {
+  --slab-colour: var(--color-marigold);
+  margin-left: auto;
+  padding-inline: 1.5rem var(--gutter);
+}
+.figure {
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: clamp(3rem, 14cqw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.figureLabel {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.figureSource {
+  margin-top: 0.35rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.problem,
+.facts {
+  padding-inline: var(--gutter);
+  max-width: 38rem;
+}
+.problem {
+  margin-top: 2.5rem;
+  font-size: var(--text-lead);
+  line-height: 1.42;
+}
+.facts {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+.facts a { margin-top: 0.9rem; }
+.context { color: var(--color-cream); }
+.context span { display: inline-block; }
+.stack { color: var(--color-cream-dim); }
+.stack > span:not(:first-child) { white-space: nowrap; }
+
+/* ---------- three tools on one ledge ---------- */
+.tools {
+  padding: clamp(2rem, 6vw, 6rem) var(--gutter) var(--section-y);
+  max-width: 1760px;
+  margin-inline: auto;
+}
+.toolsIntro {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--color-cream-dim);
+}
+.toolsTitle {
+  font-size: clamp(2.25rem, 1.4rem + 3vw, 4.5rem);
+  max-width: 14ch;
+  color: var(--color-cream);
+}
+.toolsIntro p { max-width: 44ch; }
+.ledge {
+  margin-top: clamp(2.5rem, 8vw, 4rem);
+  display: grid;
+  gap: 4.5rem;
+}
+.tool { position: relative; }
+.toolText {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+/* on a phone each window stands on its own length of slab */
+.toolText::before {
+  content: "";
+  height: var(--slab);
+  margin: 0 calc(var(--gutter) * -1) 1.25rem;
+  background: linear-gradient(90deg, var(--color-wall-light), var(--color-wall) 40%, var(--color-coral));
+  box-shadow: 0 calc(var(--slab) * 0.5) 0 var(--color-wall-deep);
+}
+.toolText > p { max-width: 44ch; }
+.toolTitle { font-size: var(--text-title); line-height: 1.02; }
+.toolLink {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-marigold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+/* the whole tile follows its one link */
+.toolLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.toolWide .toolWindow { margin-inline: calc(var(--gutter) * -1) 0; aspect-ratio: 16 / 11; }
+.toolTall .toolWindow { margin-left: auto; width: 74%; aspect-ratio: 3 / 4; }
+.toolLow .toolWindow { width: 88%; aspect-ratio: 16 / 10; }
+
+@media (hover: hover) {
+  .tool:hover .toolLink { color: var(--color-cream); }
+}
+
+/* ---------- tablet ---------- */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .headline { max-width: 15ch; }
+  .scene {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .view,
+  .sill { grid-column: 1 / -1; }
+  .sill {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.75rem;
+  }
+  .facts { margin-top: 2.65rem; }
+
+  .ledge {
+    grid-template-columns: 5fr 6fr;
+    column-gap: 2rem;
+  }
+  .toolWide { grid-column: 1 / -1; }
+  .toolTall,
+  .toolLow {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 2;
+    row-gap: 0;
+  }
+  .tool .toolWindow { align-self: end; }
+  .toolTall .toolWindow,
+  .toolLow .toolWindow { width: 100%; }
+  .toolTall .toolWindow { aspect-ratio: 1 / 1.6; }
+  .toolText::before { background: var(--color-wall); }
+}
+
+/* ---------- wide ---------- */
+@media (min-width: 1024px) {
+  /* The site's map stands in the lower left corner and its clock in the upper right.
+     --map is the width the pinned scenes leave free for the first. */
+  .stage {
+    --sh: max(100svh, 700px);
+    --map: 205px;
+  }
+  .headline { max-width: 28ch; }
+  .stage[data-pinned] {
+    --sh: 100vh;
+    height: 100vh;
+  }
+  .stage[data-pinned] .track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+  }
+  .stage[data-pinned] .intro {
+    width: 43cqw;
+    height: 100%;
+    flex: none;
+    padding-block: calc(var(--sh) * 0.14) calc(var(--sh) * 0.095);
+    align-content: space-between;
+  }
+  .stage[data-pinned] .introNote { margin-left: calc(var(--map) - var(--gutter)); }
+  .stage[data-pinned] .headline {
+    max-width: 13ch;
+    font-size: min(6.6cqw, calc(var(--sh) * 0.12));
+  }
+
+  .scene {
+    --sh: inherit;
+    width: 100cqw;
+    height: var(--sh);
+    padding: 0;
+    flex: none;
+  }
+  .view { position: absolute; inset: 0; }
+
+  .scene {
+    --wy: calc(var(--sh) * 0.1);
+    --wh: calc(var(--sh) * 0.665);
+  }
+  .lead {
+    --wx: max(15cqw, calc(var(--map) + 1.2cqw));
+    --ww: calc(61.5cqw - var(--wx));
+    --ts: min(18.2cqw, calc(var(--sh) * 0.35));
+    --tx: 37cqw;
+    --ty: calc(var(--sh) * 0.155);
+  }
+  .stage[data-pinned] .lead { width: 104cqw; }
+  .through {
+    --wx: 29.5cqw;
+    --ww: 41cqw;
+    --ts: min(8.15cqw, calc(var(--sh) * 0.2));
+    --tx: 5cqw;
+    --ty: calc(var(--sh) * 0.41);
+    --rows: 1;
+  }
+  .through .line { display: inline; margin: 0; }
+
+  .sill,
+  .through .sill {
+    position: absolute;
+    margin: 0;
+    top: calc(var(--wy) + var(--wh));
+    left: calc(var(--wx) - 1.2cqw);
+    width: calc(var(--ww) + 2.4cqw);
+    min-height: calc(var(--sh) * 0.155);
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.8cqw;
+    padding: 0.9rem 1.2cqw;
+  }
+  .through .sill { padding-inline: 2cqw 1.2cqw; }
+  .figure { font-size: min(5.6cqw, calc(var(--sh) * 0.12)); }
+  .figureText { font-size: clamp(0.9375rem, 1.18cqw, 1.125rem); }
+  .figureLabel,
+  .figureSource { line-height: 1.3; }
+  .figureSource { margin-top: 0.3rem; font-size: 1em; }
+
+  .problem,
+  .facts {
+    position: absolute;
+    padding: 0;
+    margin: 0;
+  }
+  .problem,
+  .introNote > p { font-size: clamp(1.1875rem, 1.6cqw, 2rem); }
+  .facts { bottom: calc(var(--sh) * 0.075); }
+  .lead .problem,
+  .lead .facts {
+    left: 65.5cqw;
+    width: 31cqw;
+  }
+  .lead .problem { top: calc(var(--ty) + var(--ts) * 0.92 + var(--sh) * 0.045); }
+  .through .problem {
+    left: 5cqw;
+    width: 21cqw;
+    top: max(calc(var(--sh) * 0.14), 104px);
+  }
+  .through .facts {
+    left: 75cqw;
+    width: 21cqw;
+  }
+
+  /* the elevation: three unequal windows, one floor line.
+     Rows: heading, lower windows, captions. The tall window takes the first two. */
+  .tools {
+    display: grid;
+    grid-template: auto auto auto / 47fr 25fr 28fr;
+    column-gap: clamp(1.5rem, 2.6vw, 3rem);
+    padding-top: clamp(5rem, 9vw, 9rem);
+  }
+  .toolsIntro {
+    grid-area: 1 / 1;
+    align-self: start;
+    padding-bottom: 2.5rem;
+  }
+  .toolsTitle { max-width: 11ch; }
+  .ledge {
+    position: relative;
+    grid-area: 1 / 1 / 4 / 4;
+    display: grid;
+    grid-template: subgrid / subgrid;
+    row-gap: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+  /* the slab all three stand on */
+  .ledge::before {
+    content: "";
+    position: absolute;
+    grid-area: 1 / 1 / 3 / -1;
+    top: 100%;
+    left: 50%;
+    width: 100vw;
+    height: var(--slab);
+    margin-left: -50vw;
+    background: linear-gradient(90deg, var(--color-wall-light), var(--color-wall) 40%, var(--color-coral));
+    box-shadow: 0 calc(var(--slab) * 0.5) 0 var(--color-wall-deep);
+  }
+  .tool {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    pointer-events: auto;
+  }
+  .toolWide { grid-area: 2 / 1 / 4 / 2; }
+  .toolTall { grid-area: 1 / 2 / 4 / 3; }
+  .toolLow { grid-area: 2 / 3 / 4 / 4; }
+  .tool .toolWindow { align-self: end; width: 100%; }
+  .toolTall .toolWindow { grid-row: 1 / 3; aspect-ratio: 1 / 2.15; }
+  /* the crop is so narrow that the artwork is moved over to keep its main figure */
+  .toolTall .art { inset: -28px -100% -28px -28px; }
+  .toolWide .toolWindow {
+    width: calc(100% + var(--gutter));
+    margin-left: calc(var(--gutter) * -1);
+    aspect-ratio: 1.95;
+  }
+  .toolLow .toolWindow { aspect-ratio: 5 / 4; }
+  .toolText { margin-top: calc(var(--slab) * 1.5 + 2.25rem); }
+  .toolText::before { display: none; }
+}
+
+/* a narrow or short desktop: the result gets more of the wall */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .lead { --wh: calc(var(--sh) * 0.63); }
+  .lead .sill { grid-template-columns: 1fr; row-gap: 0.35rem; }
+  .lead .figure { font-size: 4.8cqw; }
+}
+@media (min-width: 1024px) and (max-height: 719px) {
+  .scene { --wh: calc(var(--sh) * 0.62); }
+  .stage[data-pinned] .headline { font-size: min(6.6cqw, calc(var(--sh) * 0.103)); }
+}

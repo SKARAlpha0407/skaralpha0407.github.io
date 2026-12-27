@@ -1,0 +1,113 @@
+/* A quarter past three, under a desk lamp. Two printing colours on cream paper:
+   ink for what is settled, red chalk for construction and for what is still open. */
+.page {
+  --paper: var(--color-cream);
+  --chalk: var(--color-wall-deep);
+  /* Large type, and small type that must also read where the lamp does not reach. */
+  --chalk-large: color-mix(in oklab, var(--color-wall-deep) 88%, var(--color-ink-950));
+  --chalk-text: color-mix(in oklab, var(--color-wall-deep) 76%, var(--color-ink-950));
+  --dusk: color-mix(in oklab, var(--color-marigold) 62%, var(--color-ink-700));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--paper);
+  color: var(--color-ink-950);
+}
+/* Rozha's descenders are deeper than the line box. Give the line masks room for them. */
+.page :global(.split-line-mask) { padding-bottom: 0.22em; margin-bottom: -0.22em; }
+
+/* The pool of light stays put while the page slides under it. */
+.lamp { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.lamp > div {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background:
+    radial-gradient(78% 88% at 58% 40%, transparent 40%, color-mix(in oklab, var(--dusk) 12%, transparent) 84%, color-mix(in oklab, var(--dusk) 26%, transparent));
+}
+
+/* Fibre in the paper. It also hides the steps in the light. */
+.page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: 280px 280px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280'%3E%3Cfilter id='f' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7 .9' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .22 0 0 .9 0 -.36'/%3E%3C/filter%3E%3Crect width='280' height='280' filter='url(%23f)' opacity='.34'/%3E%3C/svg%3E");
+}
+
+/* --- Spread one. The arch sets the page: its springing line is the rule the degree hangs from. --- */
+.spread { position: relative; display: grid; padding-top: 6.5rem; }
+.headline { font-size: clamp(2.875rem, 1.6rem + 5.6vw, 5.5rem); }
+.open { display: block; color: var(--chalk-large); }
+.plate { position: relative; margin: 4.5rem 0 0 -0.6rem; width: min(100%, 26rem); }
+.plate figcaption { margin-top: 1rem; font-size: 1rem; line-height: 1.45; max-width: 25em; padding-left: 0.6rem; }
+.entry { margin-top: 3.5rem; }
+.degree { font-size: clamp(2rem, 1.5rem + 1.9vw, 3rem); line-height: 1; }
+.school { margin-top: 1rem; font-size: var(--text-lead); line-height: 1.4; }
+.facts { margin-top: 2rem; display: grid; gap: 1.1rem; font-size: 1.125rem; line-height: 1.5; }
+.facts dt { font-weight: 700; }
+.item { white-space: nowrap; }
+.down { display: none; }
+
+/* --- The last pages --- */
+.back { padding-block: 7rem 6rem; display: grid; gap: 5.5rem; }
+.heading { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem); }
+.interests ul { list-style: none; margin: 1.75rem 0 0; padding: 0; font-size: var(--text-lead); line-height: 1.35; }
+.interests li { padding-block: 0.8rem; border-top: 1px solid var(--color-ink-950); }
+.interests li:last-child { border-bottom: 1px solid var(--color-ink-950); }
+.work { display: grid; gap: 1.75rem; padding-block: 3rem; border-bottom: 1px solid var(--color-ink-950); }
+.work:last-child { border-bottom: 0; }
+.name { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem); line-height: 1; }
+.work p { margin-top: 0.9rem; max-width: 34em; }
+.cta { margin-top: 1.4rem; }
+.leaves { height: 14px; background: repeating-linear-gradient(var(--paper) 0 3px, color-mix(in oklab, var(--color-wall-deep) 45%, var(--paper)) 3px 4px); }
+
+@media (min-width: 720px) {
+  .work { grid-template-columns: 5fr 6fr; gap: 3rem; align-items: center; }
+}
+@media (min-width: 720px) and (max-width: 1119px) {
+  .spread { --plate: 23rem; grid-template-columns: var(--plate) minmax(0, 1fr); column-gap: 2.5rem; }
+  .headline { grid-column: 1 / 3; }
+  .plate { width: var(--plate); margin-left: 0; }
+  .entry { margin-top: calc(4.5rem + var(--plate) * 166 / 340 + 1.5rem); }
+}
+
+@media (min-width: 1120px) {
+  .spread {
+    --plate: min(43vw, 47rem);
+    --top: 6.5rem;
+    padding: 0 0 9rem;
+    container-type: inline-size;
+    grid-template-columns: var(--plate) minmax(0, 1fr);
+    /* The first row ends on the springing line, 166 of 340 parts down the drawing. */
+    grid-template-rows: calc(var(--top) + var(--plate) * 166 / 340) auto;
+    column-gap: 3.5vw;
+  }
+  .headline { grid-area: 1 / 2; align-self: end; padding-bottom: 1.6rem; font-size: min(6.1vw, 7rem); }
+  .plate { grid-area: 1 / 1 / 3 / 2; margin: var(--top) 0 0 calc(var(--plate) * -2 / 340); width: var(--plate); }
+  .plate figcaption { padding-left: 2.5rem; max-width: 27em; }
+  .entry { grid-area: 2 / 2; margin-top: 0; padding-top: 1.9rem; }
+  .degree { font-size: min(3.05vw, 3.5rem); }
+  .facts { gap: 0.8rem; }
+  .facts > div { display: grid; grid-template-columns: 7rem 1fr; align-items: baseline; }
+  /* The ink leaves the foot of the arch and runs down the margin to the first question. */
+  .down { display: block; position: absolute; left: 0; top: calc(var(--top) + var(--plate) * 408 / 340); width: 1px; height: calc(100% - var(--top) - var(--plate) * 408 / 340); overflow: visible; }
+  .down line { stroke: var(--color-ink-950); stroke-width: calc(100cqw * 3.2 / 1310); }
+
+  /* The last page: the wave drawing stands on a line that runs in from the page edge, the campus answers on the right. */
+  .back { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 0; padding-block: 10rem 9rem; }
+  .interests { grid-area: 1 / 1 / 2 / 13; display: grid; grid-template-columns: subgrid; align-items: end; padding-bottom: 9rem; }
+  .interests .heading { grid-column: 1 / 8; font-size: min(5.6vw, 6.5rem); }
+  .interests ul { grid-column: 8 / 13; margin: 0; }
+  .also, .work { display: contents; }
+  .also > .heading { grid-area: 2 / 8 / 3 / 13; }
+  .work:nth-of-type(odd) .drawing { grid-column: 1 / 8; padding-right: 2rem; }
+  .work:nth-of-type(odd) .words { grid-column: 8 / 13; align-self: end; }
+  .work:nth-of-type(1) .drawing { grid-row: 2 / 4; align-self: end; }
+  .work:nth-of-type(1) .words { grid-row: 3; padding-top: 3rem; }
+  .work:nth-of-type(even) .drawing { grid-column: 7 / 13; margin-top: 8rem; }
+  .work:nth-of-type(even) .words { grid-column: 2 / 7; align-self: center; margin-top: 8rem; padding-right: 2rem; }
+  .work:nth-of-type(2) > * { grid-row: 4; }
+}

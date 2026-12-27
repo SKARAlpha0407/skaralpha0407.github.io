@@ -1,0 +1,10 @@
+.art { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ink { stroke: var(--color-ink-950); stroke-width: 1.5; }
+.thick { stroke: var(--color-ink-950); stroke-width: 3; }
+.chalk { stroke: var(--chalk); stroke-width: 1.1; }
+.dashed { stroke: var(--color-ink-950); stroke-width: 1.2; stroke-dasharray: 1 6; }
+.solid { fill: var(--color-ink-950); }
+.solidLine { fill: var(--color-ink-950); stroke: var(--color-ink-950); stroke-width: 2.4; }
+.paper { fill: var(--paper); }
+.sun { fill: var(--color-marigold); stroke: var(--color-ink-950); stroke-width: 1.6; }
+.leaf { stroke: var(--color-ink-950); stroke-width: 1.2; }

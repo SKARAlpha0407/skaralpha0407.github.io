@@ -1,0 +1,44 @@
+/* Night over the Jantar Mantar. Light comes from the last glow on the horizon,
+   so everything is brighter underneath: sky, papers and stone. */
+.art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-violet) 26%, var(--color-ink-800)),
+    var(--color-ink-700) 26%,
+    color-mix(in oklab, var(--color-gulabi) 30%, var(--color-ink-700)) 46%,
+    color-mix(in oklab, var(--color-gulabi) 82%, var(--color-ink-700)) 60%,
+    var(--color-coral) 70%,
+    var(--color-marigold) 82%
+  );
+}
+.sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trail { fill: none; stroke: var(--color-cream); stroke-width: 1.5; stroke-linecap: round; }
+.haze { fill: var(--color-ink-700); }
+
+.gulabi { --tone: var(--color-gulabi); }
+.marigold { --tone: var(--color-marigold); }
+.violet { --tone: var(--color-violet); }
+.shade { stop-color: color-mix(in oklab, var(--tone) 62%, var(--color-ink-800)); }
+.body { stop-color: var(--tone); }
+.light { stop-color: color-mix(in oklab, var(--tone) 35%, var(--color-cream)); }
+.links path { fill: none; stroke: color-mix(in oklab, var(--tone) 55%, var(--color-cream)); stroke-linecap: round; }
+.links .bridge { stroke: var(--color-cream); stroke-dasharray: 2 9; }
+.orbit { fill: none; stroke: var(--color-cream); stroke-width: 1.8; }
+
+.city { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44%; overflow: visible; }
+.ridge { fill: color-mix(in oklab, var(--color-gulabi) 46%, var(--color-ink-700)); }
+.town { fill: color-mix(in oklab, var(--color-gulabi) 15%, var(--color-ink-700)); }
+.windows { fill: var(--color-marigold); }
+.wallTop { stop-color: var(--color-wall-light); }
+.wallFoot { stop-color: var(--color-wall-deep); }
+.quadrant { fill: var(--color-wall-deep); }
+.edge { fill: none; stroke: var(--color-wall-light); stroke-width: 6; }
+.scale { fill: none; stroke: var(--color-wall); stroke-width: 28; stroke-dasharray: 3 19; }
+.stair { fill: none; stroke: var(--color-cream); stroke-width: 6; stroke-linejoin: round; }
+.arches { fill: var(--color-ink-700); }
+.crown { fill: var(--color-wall-light); }
+.ground { fill: var(--color-ink-800); }

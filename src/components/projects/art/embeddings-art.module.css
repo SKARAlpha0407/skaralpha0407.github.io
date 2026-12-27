@@ -1,0 +1,20 @@
+/* Marigold print on plum, going to sand. */
+.art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(100deg, var(--color-ink-800), var(--color-ink-700) 58%, color-mix(in oklab, var(--color-gulabi) 30%, var(--color-ink-700)));
+}
+.art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.marigold { --tone: var(--color-marigold); }
+.coral { --tone: var(--color-coral); }
+.gulabi { --tone: var(--color-gulabi); }
+.art path { fill: var(--tone); }
+.grains path { fill: none; stroke: var(--tone); stroke-linecap: round; }
+.art .dunes { top: auto; bottom: 0; height: 34%; overflow: visible; }
+.art .farLit { fill: color-mix(in oklab, var(--color-gulabi) 62%, var(--color-ink-700)); }
+.art .farShade { fill: color-mix(in oklab, var(--color-gulabi) 26%, var(--color-ink-700)); }
+.art .nearLit { fill: var(--color-coral); }
+.art .nearShade { fill: color-mix(in oklab, color-mix(in oklab, var(--color-gulabi) 40%, var(--color-wall-deep)) 60%, var(--color-ink-700)); }
+.art .ripples { fill: none; stroke: color-mix(in oklab, var(--color-coral) 78%, var(--color-ink-700)); stroke-width: 4; stroke-linecap: round; }

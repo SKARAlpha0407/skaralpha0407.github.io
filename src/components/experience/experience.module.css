@@ -1,0 +1,60 @@
+.experience { position: relative; }
+
+/* --- The window onto the night --- */
+.window { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: max(85svh, 33rem); }
+/* Scrim: dark where the words are, clear again over the city. */
+.window::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--color-ink-950) 66%, transparent) 16%,
+    color-mix(in srgb, var(--color-ink-950) 66%, transparent) 52%,
+    color-mix(in srgb, var(--color-ink-950) 12%, transparent) 78%,
+    color-mix(in srgb, var(--color-ink-950) 40%, transparent)
+  );
+}
+.words { padding-top: clamp(6.5rem, 15svh, 10rem); }
+.headline { font-size: min(14vw, 10.75rem); line-height: 0.96; }
+.first { display: block; width: fit-content; }
+.words p { margin-top: 1.5rem; }
+/* Rozha's descenders are deeper than the line box the headline mask is cut to. */
+.experience :global(.split-line-mask) { padding-bottom: 0.24em; margin-bottom: -0.24em; }
+
+.roofs { display: block; width: 100%; height: clamp(8.5rem, 15vw, 14.5rem); margin-top: auto; margin-bottom: -1px; }
+.farRoofs { fill: color-mix(in oklab, var(--color-violet) 16%, var(--color-ink-800)); }
+
+/* --- The ground --- */
+.ground { position: relative; background: var(--color-ink-900); padding-bottom: var(--section-y); }
+/* On a phone the words come first, then the picture, then the habits. */
+.summer { display: grid; gap: 3.25rem; padding-top: 2.5rem; }
+.painting { order: 1; margin: 0; }
+.side { display: contents; }
+.practices { order: 2; }
+.role { display: grid; gap: 1.25rem; }
+.role > :global(.hud) { color: var(--color-marigold); }
+.roleName { font-size: clamp(2.5rem, 5.2vw, 5.75rem); }
+.practices ul { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.practices li { position: relative; padding-left: 2.25rem; }
+/* a small window for each habit */
+.practices li::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.95rem; height: 1.25rem; clip-path: url(#jharokha); background: var(--color-marigold); }
+.practices li:nth-child(2)::before { background: var(--color-gulabi); }
+.practices li:nth-child(3)::before { background: var(--color-lake); }
+
+@media (min-width: 43rem) {
+  .headline { font-size: min(9.3vw, 10.75rem); }
+  .summer { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: clamp(2rem, 5.5vw, 6rem); padding-top: 0; }
+  .painting { order: 0; margin-top: calc(-1 * clamp(4rem, 13svh, 8rem)); }
+  /* The role stays level with the reader while the summer goes by, and meets the habits at the end of it. */
+  .side { display: flex; flex-direction: column; gap: 3rem; padding-top: 3.5rem; }
+  /* The track ends where the habits begin, so the two never meet. */
+  .track { flex: 1; }
+  .role { position: sticky; top: 7rem; }
+}
+/* With enough height the whole column travels together. */
+@media (min-width: 80rem) and (min-height: 48.75rem) {
+  .side { align-self: start; position: sticky; top: 6.25rem; padding-top: 0; margin-top: 3.5rem; }
+  .role { position: static; }
+}

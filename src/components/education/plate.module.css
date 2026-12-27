@@ -1,0 +1,18 @@
+.plate { display: block; width: 100%; height: auto; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.chalk { stroke: var(--chalk); stroke-width: 0.62; }
+.fine { stroke-width: 0.36; }
+.dot { fill: var(--chalk); stroke: none; }
+.degrees { fill: var(--chalk-text); font-family: var(--font-hud); font-weight: 700; font-size: 15px; }
+.hair { stroke: var(--color-ink-950); stroke-width: 0.5; }
+.line { stroke: var(--color-ink-950); stroke-width: 0.55; }
+.line .thick { stroke-width: 1.7; }
+.ink { fill: var(--color-ink-950); }
+.leaf { fill: none; stroke: var(--color-ink-950); stroke-width: 0.95; }
+.moon { fill: var(--color-marigold); }
+.cut { fill: none; stroke: var(--paper); stroke-width: 0.6; }
+.far { display: none; }
+@media (min-width: 640px) { .degrees { font-size: 9px; } }
+@media (min-width: 1120px) {
+  .degrees { font-size: 8px; }
+  .far { display: inline; }
+}

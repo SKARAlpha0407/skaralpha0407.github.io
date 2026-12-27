@@ -1,0 +1,176 @@
+/* Background scroll is locked for as long as the dialog is open, with or without Lenis. */
+:global(html):has(.menu[open]) { overflow: hidden; }
+
+.button, .close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+.gate, .cross { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.button .gate { transition: stroke 160ms, fill 160ms; }
+.button:focus-visible .gate { fill: var(--color-gulabi); }
+@media (hover: hover) { .button:hover .gate { fill: var(--color-gulabi); } .close:hover .cross { stroke: var(--color-marigold); } }
+.gate { width: 1.125rem; height: 1.35rem; }
+.cross { width: 1.125rem; height: 1.125rem; stroke-width: 2.6; }
+
+.menu {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: none;
+  color: var(--color-ink-950);
+}
+.menu::backdrop { background: none; }
+.menu :focus-visible { outline-color: var(--color-ink-950); }
+
+/* ---- the gate: nested painted arches, each tall and wide enough to cover the window ---- */
+.arches { position: fixed; inset: 0; overflow: clip; }
+.arches span {
+  position: absolute;
+  left: -15vw;
+  bottom: 0;
+  width: 130vw;
+  height: 160vh;
+  clip-path: url(#jharokha);
+  transform-origin: 50% 100%;
+}
+.ink { background: var(--color-ink-950); }
+.marigold { background: var(--color-marigold); }
+.gulabi { background: var(--color-gulabi); }
+.wall { background: var(--color-wall); }
+
+.inside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 4.5rem var(--gutter) 1.25rem;
+}
+/* sits exactly over the home link in the bar, so the mark never blinks while the gate opens */
+.mark {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: calc(var(--gutter) + 3.5rem);
+  height: 3.5rem;
+  padding: 0.5rem 0.75rem 0.5rem var(--gutter);
+  background: var(--color-ink-950);
+  color: var(--color-cream);
+}
+.close {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  height: 3.5rem;
+  padding-inline: 1rem var(--gutter);
+  background: var(--color-ink-950);
+  color: var(--color-cream);
+}
+.close:focus-visible { outline-color: var(--color-marigold); outline-offset: -6px; }
+
+/* ---- the seven names ---- */
+.inside nav { display: grid; flex: 1 1 auto; max-height: 36rem; }
+.names { display: grid; margin-inline: calc(var(--gutter) * -1); }
+.names li { display: grid; }
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem auto 1fr;
+  min-height: 2.75rem;
+  align-items: baseline;
+  align-content: center;
+  padding-inline: var(--gutter);
+  isolation: isolate;
+  overflow: clip;
+  transition: color 160ms;
+}
+.row::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink-950);
+  transform: translateX(-101%);
+  transition: transform 420ms var(--ease-out-expo);
+}
+.hour { font-family: var(--font-hud); font-weight: 700; font-size: 1.0625rem; font-variant-numeric: tabular-nums; }
+.mask { overflow: clip; }
+.name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, min(12.2vw, 9.2vh), 7.5rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+}
+.here {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-left: 0.6rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+  white-space: nowrap;
+}
+.here svg { flex: none; width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.here span { display: none; }
+/* the ink band is the focus mark; the clear outline shows up in high-contrast modes */
+.row:focus-visible { color: var(--color-cream); outline-color: transparent; outline-offset: -3px; }
+.row:focus-visible::before { transform: none; }
+@media (hover: hover) {
+  .row:hover { color: var(--color-cream); }
+  .row:hover::before { transform: none; }
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 1.75rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.foot a:first-child { margin-right: 4rem; }
+.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+@media (hover: hover) { .foot a:hover { text-decoration-thickness: 4px; } }
+
+/* ---- the same map, as a window ---- */
+.window { display: none; }
+@media (min-width: 640px) {
+  .here { margin-left: 1.25rem; }
+  .here span { display: inline; }
+  .foot a:first-child { margin-right: 0; }
+}
+@media (min-width: 1024px) {
+  .inside { padding-block: clamp(4.5rem, 9.8vh, 5.5rem) 1.25rem; }
+  .name { font-size: clamp(2.25rem, min(5.9vw, 9.2vh), 7.5rem); }
+  .inside nav { max-height: none; flex: none; }
+  .names { width: 55vw; }
+  .mark { left: 1.5rem; top: 1.25rem; width: 3.5rem; height: 4.25rem; padding: 0.875rem 0.375rem; clip-path: url(#jharokha); }
+  .close { top: 1.25rem; right: 1.5rem; height: 4rem; padding-inline: 1.25rem; }
+  .row { grid-template-columns: clamp(5rem, 5.6vw, 7rem) auto 1fr; }
+  .hour { font-size: clamp(1.125rem, 1.45vw, 1.75rem); }
+  .foot, .here { font-size: clamp(1.0625rem, 1.2vw, 1.4rem); }
+  .foot { width: 52vw; }
+  .window { position: absolute; display: block; right: var(--gutter); bottom: 0; width: min(34vw, 74vh); overflow: clip; }
+}
+@media (min-width: 1280px) { .window { width: min(38vw, 74vh); } }

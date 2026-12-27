@@ -1,0 +1,236 @@
+/* The facade. One wall in two storeys, with real holes cut through it, so the
+   fixed scene behind the page shows in the windows. */
+.about {
+  /* Stone ramp: 0 is deep shadow, 6 the plaster, 8 the edge that catches the sun. */
+  --t0: color-mix(in oklab, var(--color-wall-deep) 22%, var(--color-ink-950));
+  --t1: color-mix(in oklab, var(--color-wall-deep) 52%, var(--color-ink-900));
+  --t2: color-mix(in oklab, var(--color-wall-deep) 80%, var(--color-ink-800));
+  --t3: var(--color-wall-deep);
+  --t4: color-mix(in oklab, var(--color-wall-deep) 58%, var(--color-wall));
+  --t5: color-mix(in oklab, var(--color-wall-deep) 30%, var(--color-wall));
+  --t6: color-mix(in oklab, var(--color-wall-deep) 8%, var(--color-wall));
+  --t7: color-mix(in oklab, var(--color-wall-light) 82%, var(--color-coral));
+  --t8: color-mix(in oklab, var(--color-wall-light) 60%, var(--color-cream));
+
+  /* Colour of every cast shadow: warm stone with some evening in it. */
+  --shade: color-mix(in oklab, var(--color-wall-deep) 42%, var(--color-ink-800));
+
+  --band: 0.72;
+  /* Main window: width, distance from the right edge, and how far it rises above the wall. */
+  --gw: 80cqw;
+  --gr: calc((100cqw - var(--gw)) / 2);
+  --edge: 0px;
+  --crown: calc(var(--gw) * 0.2);
+  /* Three small windows share one sill line, measured up from the bottom of the lower storey. */
+  --sill-b: calc(var(--cw) * 128 / 240 + 2.25rem);
+  --aw: 24cqw; --ax: 3cqw;
+  --bw: 31cqw; --bx: 26cqw;
+  --cw: 42cqw; --cx: 55cqw;
+
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  color: var(--color-ink-950);
+}
+
+.storey { position: relative; isolation: isolate; }
+.upper { padding-top: calc(var(--gw) * 1500 / 700 + 0.25rem); padding-bottom: 5rem; }
+.lower { padding-top: 4rem; padding-bottom: calc(var(--sill-b) + var(--cw) * 1.4); }
+
+/* --- Plaster --- */
+.wall {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  mask-repeat: no-repeat;
+  mask-composite: exclude;
+  background-color: var(--color-wall);
+}
+.upper .wall {
+  top: var(--crown);
+  background-image:
+    radial-gradient(90% 60% at 8% 18%, color-mix(in oklab, var(--color-wall-light) 92%, transparent), transparent 70%),
+    linear-gradient(100deg, transparent 45%, color-mix(in oklab, var(--color-wall-deep) 26%, transparent));
+  mask-image: var(--hole-great), linear-gradient(#000 0 0);
+  mask-size: calc(var(--gw) * 380 / 700) calc(var(--gw) * 690 / 700), 100% 100%;
+  mask-position: calc(100cqw - var(--gr) - var(--gw) * 540 / 700) calc(var(--gw) * 452 / 700 - var(--crown)), 0 0;
+}
+.lower .wall {
+  background-image:
+    radial-gradient(80% 70% at 92% 10%, color-mix(in oklab, var(--color-wall-light) 80%, transparent), transparent 72%),
+    linear-gradient(180deg, color-mix(in oklab, var(--color-wall-deep) 22%, transparent), transparent 40%);
+  mask-image: var(--hole-small), var(--hole-small), var(--hole-small), linear-gradient(#000 0 0);
+  mask-size:
+    calc(var(--aw) * 116 / 240) calc(var(--aw) * 196 / 240),
+    calc(var(--bw) * 116 / 240) calc(var(--bw) * 196 / 240),
+    calc(var(--cw) * 116 / 240) calc(var(--cw) * 196 / 240),
+    100% 100%;
+  /* The foot of every opening sits just above the shared sill, measured from the bottom of the storey. */
+  mask-position:
+    left calc(var(--ax) + var(--aw) * 62 / 240) bottom calc(var(--sill-b) - var(--aw) * 2 / 240),
+    left calc(var(--bx) + var(--bw) * 62 / 240) bottom calc(var(--sill-b) - var(--bw) * 2 / 240),
+    left calc(var(--cx) + var(--cw) * 62 / 240) bottom calc(var(--sill-b) - var(--cw) * 2 / 240),
+    0 0;
+}
+/* Lime plaster is never flat: a coarse cloud and a fine grain. */
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.0035 .006' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .16 0 0 0 0 .14 0 2.6 0 0 -1.15'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23c)' opacity='.42'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='g' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .1 0 0 0 0 .1 0 0 1.5 0 -.62'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E");
+  background-size: 900px 900px, 260px 260px;
+}
+
+/* --- Courses --- */
+.band { position: relative; overflow: clip; }
+.band > svg { display: block; transform: scale(var(--band)); transform-origin: 0 0; width: calc(100% / var(--band)); }
+.crownBands { position: absolute; z-index: -1; inset-inline: 0; top: var(--crown); }
+.crownBands .band:nth-child(1) { height: calc(88px * var(--band)); margin-top: calc(-88px * var(--band) + 1px); }
+.crownBands .band:nth-child(2) { height: calc(98px * var(--band)); }
+/* Shade the cornice throws on the plaster. */
+.crownBands::after {
+  content: "";
+  display: block;
+  height: calc(92px * var(--band));
+  background: linear-gradient(color-mix(in oklab, var(--shade) 62%, transparent), color-mix(in oklab, var(--shade) 20%, transparent) 45%, transparent);
+}
+.courseBand { height: calc(40px * var(--band)); }
+.courseBand + .storey::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 46px;
+  background: linear-gradient(color-mix(in oklab, var(--shade) 55%, transparent), transparent);
+}
+.dadoBand { height: calc(148px * var(--band)); }
+
+/* --- Windows --- */
+.great {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: var(--gr);
+  width: var(--gw);
+  aspect-ratio: 700 / 1500;
+  pointer-events: none;
+}
+.small {
+  position: absolute;
+  pointer-events: none;
+  aspect-ratio: 240 / 430;
+  /* Lines the drawn sill up with --sill-b. */
+  bottom: calc(var(--sill-b) - var(--w) * 128 / 240);
+  left: var(--x);
+  width: var(--w);
+}
+.a { --w: var(--aw); --x: var(--ax); }
+.b { --w: var(--bw); --x: var(--bx); }
+.c { --w: var(--cw); --x: var(--cx); }
+.great > svg, .small > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+.shaft > * { fill: var(--t6); }
+
+/* --- Palm shadow. Not on phones, where it would sit under the reading text. --- */
+.upper .wall { overflow: clip; }
+.palm {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: -3rem;
+  width: 58cqw;
+  max-width: 64rem;
+  overflow: visible;
+  fill: var(--shade);
+  opacity: 0.3;
+  filter: blur(2.5px);
+}
+
+/* --- Words --- */
+/* The gap sits on the first line only: the split repeats .rest for every line it makes. */
+.call { display: block; font-size: 1.3em; margin-bottom: 0.13em; }
+.rest { display: block; font-size: 0.86em; line-height: 1; }
+/* Rozha's descenders are deeper than the headline's line box. Give the line masks room for them. */
+.about :global(.split-line-mask) { padding-bottom: 0.22em; margin-bottom: -0.22em; }
+.passages { display: grid; gap: 2.75rem; margin-top: 2.75rem; font-size: 1.125rem; }
+.next { font-size: 1.125rem; }
+
+/* --- Facts niche: a blind arch sunk into the wall. Light from the left leaves its
+   left and top inner edges dark and catches the right one. --- */
+.niche { position: relative; isolation: isolate; padding: 8.5rem 2.25rem 3.25rem; margin-top: 4.5rem; }
+.niche > div { position: absolute; z-index: -1; }
+.nicheEdge, .nicheShade, .nicheBack { clip-path: url(#jharokha-wide); }
+.nicheEdge { inset: -8px -8px 0; background: linear-gradient(100deg, var(--t8), var(--t7) 60%, var(--t5)); }
+.nicheShade { inset: 0; background: linear-gradient(100deg, var(--t0), var(--t2) 55%, var(--t7) 92%); }
+.nicheBack {
+  inset: 13px 4px 0 15px;
+  background:
+    linear-gradient(90deg, color-mix(in oklab, var(--shade) 52%, transparent), transparent 14%),
+    linear-gradient(180deg, color-mix(in oklab, var(--shade) 40%, transparent), transparent 26%),
+    linear-gradient(105deg, var(--t5), var(--t6) 60%, var(--t7));
+}
+.nicheSill {
+  inset: auto -16px 0;
+  height: 22px;
+  border-top: 2px solid var(--color-cream);
+  background: linear-gradient(transparent 14px, color-mix(in oklab, var(--t2) 80%, transparent)), linear-gradient(90deg, var(--t8), var(--t7) 45%, var(--t4));
+  box-shadow: 14px 16px 18px -4px color-mix(in oklab, var(--shade) 60%, transparent);
+}
+.sun { position: absolute; width: 5.5rem; left: calc(50% - 2.75rem); top: 1.75rem; }
+.facts { display: grid; gap: 0.9rem; }
+.facts dt { font-weight: 700; }
+.facts dd { line-height: 1.4; font-size: 1.125rem; }
+
+@media (min-width: 700px) {
+  .about {
+    --band: 0.85;
+    --gw: 46cqw;
+    --gr: 1.4cqw;
+    --crown: calc(var(--gw) * 0.274);
+    --aw: 22cqw; --ax: 4cqw;
+    --bw: 28cqw; --bx: 26cqw;
+    --cw: 39cqw; --cx: 56cqw;
+  }
+  .upper { padding-top: 0; min-height: calc(var(--gw) * 1500 / 700 + 3.5rem); padding-bottom: 4rem; }
+  .upperText { width: calc(100cqw - var(--edge) - var(--gutter) - var(--gr) - var(--gw) - 1.25rem); padding-top: calc(var(--crown) + 98px * var(--band) + 5rem); }
+  .call { font-size: 8cqw; white-space: nowrap; }
+  .rest { font-size: 0.78em; }
+  .lowerText { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: end; }
+  .niche { margin-top: 0; }
+  .nicheEdge { inset: -12px -12px 0; }
+  .nicheSill { inset: auto -26px 0; }
+  /* Beside a single column of text the free wall is under the window, so the shadow comes in from that side. */
+  .palm { display: block; left: auto; right: 0; width: 46cqw; transform: scaleX(-1); }
+}
+
+/* The stair of windows climbs to the right, the last passage sits on its steps,
+   and the niche stands on the same sill. */
+@media (min-width: 1024px) {
+  .about {
+    --band: 1;
+    --edge: max(0px, (100cqw - 1760px) / 2);
+    --gw: min(44.5cqw, 47.5rem);
+    --gr: calc(1.4cqw + var(--edge));
+    --aw: min(14.4cqw, 16rem); --ax: calc(var(--edge) + 2.6cqw);
+    --bw: min(18.9cqw, 21rem); --bx: calc(var(--ax) + var(--aw) * 0.94);
+    --cw: min(25.6cqw, 28rem); --cx: calc(var(--bx) + var(--bw) * 0.96);
+  }
+  .palm { left: 0; right: auto; width: 58cqw; transform: none; }
+  .call { font-size: min(8.3cqw, 9.6rem); }
+  .lower { padding-top: 6rem; padding-bottom: calc(var(--sill-b) + var(--bw) * 316 / 240 + 2.5rem); }
+  .lowerText { display: block; }
+  .next { width: min(28cqw, 30rem); }
+  .niche {
+    position: absolute;
+    right: calc(var(--edge) + var(--gutter));
+    bottom: calc(var(--sill-b) - 6px);
+    width: clamp(17rem, 24.5cqw, 25rem);
+  }
+}
+@media (min-width: 1240px) {
+  .passages { grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 3.5rem; }
+  .second { margin-top: 5rem; }
+}

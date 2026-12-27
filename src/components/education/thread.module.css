@@ -1,0 +1,91 @@
+/* --- The line of argument. Below 1120px each question is its own arch and the
+   line runs straight down between them. From 1120px one drawing holds all three. --- */
+.thread { position: relative; container-type: inline-size; margin-top: 7rem; }
+.title { font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem); }
+.intro { font-size: var(--text-lead); line-height: 1.45; margin-top: 1.25rem; max-width: 34ch; }
+.arcade { display: none; }
+
+.ink { stroke: var(--color-ink-950); stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round; }
+.inner { stroke: var(--color-ink-950); stroke-width: 1; }
+.chalk { stroke: var(--chalk); stroke-width: 0.6; }
+.guideLine { stroke-width: 1; stroke-dasharray: 5 4; }
+.faint { opacity: 0.55; }
+
+.steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; gap: 5.75rem; }
+.step { position: relative; }
+/* the line between two arches */
+.step + .step::before { content: ""; position: absolute; left: calc(50% - 1.5px); top: -4.5rem; height: 4.5rem; width: 3px; background: var(--color-ink-950); }
+.bay { position: relative; padding: 43% 0 0; }
+.frame, .inked { position: absolute; inset: 0; overflow: clip; }
+.inked { border-bottom: 3px solid var(--color-ink-950); }
+.frameArt { display: block; width: 100%; aspect-ratio: 1; overflow: visible; fill: none; }
+.question { position: relative; padding-inline: 12% 8%; }
+.stage { margin-bottom: 0.5rem; font-weight: 700; }
+.ask { font-size: clamp(1.75rem, 1rem + 3.4vw, 2.75rem); line-height: 1; }
+.openStep .bay { padding-top: 51%; }
+.openStep .stage { color: var(--chalk-text); }
+.openStep .ask { color: var(--chalk-large); }
+.openStep .ask { font-size: clamp(2.125rem, 1.2rem + 4vw, 3.25rem); }
+.view { position: relative; margin-top: 1.75rem; }
+.view figcaption { position: absolute; top: 100%; }
+.finding { margin-top: 5rem; font-size: 1.125rem; }
+.openStep .finding { margin-top: 2rem; }
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 200ms, color 200ms;
+}
+@media (hover: hover) { .more:hover { color: var(--chalk-text); } }
+.more:focus-visible { color: var(--chalk-text); }
+
+@media (min-width: 720px) and (max-width: 1119px) {
+  .title { max-width: 14em; }
+  .step { display: grid; grid-template-columns: 56fr 44fr; column-gap: 2.75rem; align-items: end; }
+  .step + .step::before { left: calc((100% - 2.75rem) * 0.28 - 1.5px); }
+  .finding, .openStep .finding { margin: 0; font-size: 1.1875rem; }
+  /* The caption keeps to the left of the line that runs on to the next arch. */
+  .steps { gap: 7.5rem; }
+  .step + .step::before { top: -7.5rem; height: 7.5rem; }
+  .view figcaption { max-width: 45%; }
+}
+
+@media (min-width: 1120px) {
+  .thread { margin-top: 0; padding-top: 0; }
+  .head { position: absolute; z-index: 1; left: calc(64 / 1310 * 100cqw); top: 0; width: calc(740 / 1310 * 100cqw); }
+  .title { font-size: 4.5cqw; }
+  .arcade { display: block; position: absolute; inset: 0 0 auto; width: 100%; aspect-ratio: 1310 / 820; overflow: visible; fill: none; }
+  .chalk { stroke-width: 0.55; }
+  .guideLine { stroke-width: 0.8; }
+  .frame, .step + .step::before { display: none; }
+
+  .steps {
+    --u: calc(100cqw / 1310);
+    margin: 0;
+    gap: 0;
+    grid-template-columns: calc(286 * var(--u)) calc(390 * var(--u)) calc(580 * var(--u));
+    column-gap: calc(50 * var(--u));
+    padding-left: calc(64 * var(--u));
+    width: calc(1420 * var(--u));
+  }
+  .step { display: grid; grid-template-rows: calc(820 * var(--u)) auto; }
+  .bay, .openStep .bay { padding: 0; }
+  .question { position: absolute; padding: 0; inset-inline: calc(34 * var(--u)) calc(20 * var(--u)); }
+  .view { position: absolute; inset: auto 0 0; margin: 0; }
+  .step:nth-child(1) .question { top: calc(472 * var(--u)); }
+  .step:nth-child(2) .question { top: calc(394 * var(--u)); }
+  .step:nth-child(3) .question { top: calc(306 * var(--u)); inset-inline: calc(72 * var(--u)) calc(60 * var(--u)); }
+  .step:nth-child(1) .ask { font-size: max(1.5rem, 2.1cqw); }
+  .step:nth-child(2) .ask { font-size: 2.95cqw; }
+  .step:nth-child(3) .ask { font-size: 4.6cqw; }
+  .finding, .openStep .finding { margin-top: 5.5rem; padding-right: 1rem; font-size: 1.0625rem; }
+  .step:nth-child(2) .finding { font-size: 1.1875rem; }
+  .openStep .finding { font-size: 1.3125rem; line-height: 1.5; max-width: 26em; padding-right: 6rem; }
+}

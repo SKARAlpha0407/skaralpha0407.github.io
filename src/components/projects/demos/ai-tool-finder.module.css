@@ -1,0 +1,45 @@
+.field {
+  display: block;
+  width: 100%;
+  /* two lines on a phone, one from 42rem: the height never depends on what is typed */
+  height: calc(2 * 1.2em + 0.9rem);
+  padding: 0.3rem 0 0.6rem;
+  resize: none;
+  overflow: auto;
+  scrollbar-width: none;
+  border: 0;
+  border-bottom: 6px solid var(--accent);
+  background: transparent;
+  color: var(--color-cream);
+  caret-color: var(--accent);
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 0.9rem + 3.2cqi, 3.25rem);
+  line-height: 1.2;
+}
+.field::placeholder { color: var(--color-mute); opacity: 1; }
+.field:focus-visible { outline-offset: 6px; }
+
+/* One scale for the slider, the dots above it and every score bar below: 0 to 1 across the inner width. */
+.scale { position: relative; margin-inline: 14px; container-type: inline-size; }
+.at { position: absolute; left: 0; transform: translateX(calc(var(--v) * 100cqi)); }
+.dot { transition: transform 420ms var(--ease-out-expo), background-color 160ms; }
+.line { width: 3px; margin-left: -1.5px; background: var(--color-cream); }
+
+.segment { transform-origin: left; animation: grow 480ms var(--ease-out-expo) backwards; }
+@keyframes grow { from { transform: scaleX(0); } }
+
+.list { min-height: 45rem; }
+.row { min-height: 10.25rem; }
+/* The figure is the only container above these. */
+@container (max-width: 19rem) {
+  .field { height: calc(3 * 1.2em + 0.9rem + 6px); }
+  .list { min-height: 49rem; }
+}
+@container (min-width: 42rem) {
+  .field { height: calc(1.2em + 0.9rem + 6px); }
+  .list { min-height: 41rem; }
+}
+@container (min-width: 56rem) {
+  .list { min-height: 32rem; }
+  .row { min-height: 8rem; }
+}

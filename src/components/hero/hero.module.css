@@ -1,0 +1,79 @@
+.hero {
+  position: relative;
+  z-index: var(--z-content);
+  height: 100svh;
+  min-height: 34rem;
+}
+/* Extra scroll for the sunset, only when things may move */
+:global(html[data-motion="on"]) .hero { height: 178svh; }
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+}
+.title {
+  position: absolute;
+  left: calc(var(--gutter) * 0.86);
+  bottom: calc(31lvh - (100lvh - 100svh) + 8.6svh);
+  font-family: var(--font-display);
+  font-size: min(16.6vw, 31svh);
+  line-height: 0.83;
+  letter-spacing: -0.022em;
+  color: var(--color-cream);
+  white-space: nowrap;
+}
+.word { display: inline-block; }
+.word:first-child { display: block; }
+.word:last-child { margin-left: 0.2em; }
+.baseline { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+:global(html[data-scene="live"]) .title { color: transparent; }
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 var(--gutter) clamp(1.5rem, 4svh, 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 6vw, 7rem);
+  align-items: end;
+}
+.foot::before {
+  content: "";
+  position: absolute;
+  inset: -3rem 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, rgb(18 8 28 / 0.55) 46%, rgb(18 8 28 / 0.78));
+}
+.statement {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.1rem + 1.75vw, 2.875rem);
+  line-height: 1.08;
+  max-width: 19em;
+  text-wrap: balance;
+}
+.role { font-size: 1.125rem; line-height: 1.5; max-width: 34em; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+@media (min-width: 1024px) {
+  /* leave the corner to the minimap */
+  .foot { padding-left: calc(var(--gutter) + 13rem); }
+}
+@media (max-aspect-ratio: 9/10) {
+  .title {
+    bottom: calc(40lvh - (100lvh - 100svh) + 9.5svh);
+    font-size: min(24.6vw, 14.6svh);
+    line-height: 0.84;
+  }
+  .word { display: block; }
+  .word:last-child { margin-left: 0; }
+  .foot { grid-template-columns: 1fr; gap: 1rem; }
+  .foot::before { inset-block-start: -5rem; }
+}
+@media (max-aspect-ratio: 9/10) and (max-height: 700px) {
+  .statement { font-size: 1.4375rem; }
+  .role { font-size: 1rem; }
+  .actions { margin-top: 0.875rem; }
+}

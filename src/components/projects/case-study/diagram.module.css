@@ -1,0 +1,167 @@
+/* A building plan in ink on the project's colour. Filled rooms belong to the
+   project; a room drawn only in outline is somebody else's. */
+.figure { margin: 0; min-width: 0; }
+.caption {
+  max-width: 44ch;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+.frame {
+  container-type: inline-size;
+  margin-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+/* ---------- narrow: one column, lines on a rail ---------- */
+.board {
+  --layout: tall;
+  position: relative;
+  display: grid;
+  row-gap: 2.5rem;
+  max-width: 40rem;
+  padding-left: 4rem;
+}
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: none;
+}
+.wide { display: none; }
+
+.node {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  gap: 0.25rem;
+  min-width: 0;
+  min-height: 7rem;
+  padding: 1rem 1.25rem 1.125rem;
+  text-align: left;
+  color: var(--color-cream);
+}
+/* set once the lines are drawn, so the fade never fights the entrance */
+.board[data-drawn] .node { transition: opacity 200ms var(--ease-move); }
+.name {
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.3125rem;
+  line-height: 1.05;
+}
+.detail { font-size: 1rem; line-height: 1.35; color: var(--color-cream-dim); text-wrap: pretty; }
+.node[data-dim] { opacity: 0.8; }
+.node[aria-pressed="true"] { outline: 3px solid var(--color-ink-950); outline-offset: 4px; }
+
+.shape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-ink-950);
+}
+/* interface: a window */
+[data-kind="interface"] > .shape { clip-path: url(#jharokha-wide); }
+.node[data-kind="interface"] { padding-top: 2.5rem; align-content: end; }
+/* service: a plate with two corners cut */
+[data-kind="service"] > .shape { --cut: 16px; clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); }
+/* model: a tile with scooped corners */
+[data-kind="model"] > .shape {
+  --scoop: 18px;
+  background:
+    radial-gradient(circle at 0 0, transparent var(--scoop), var(--color-ink-950) calc(var(--scoop) + 0.6px)) 0 0,
+    radial-gradient(circle at 100% 0, transparent var(--scoop), var(--color-ink-950) calc(var(--scoop) + 0.6px)) 100% 0,
+    radial-gradient(circle at 0 100%, transparent var(--scoop), var(--color-ink-950) calc(var(--scoop) + 0.6px)) 0 100%,
+    radial-gradient(circle at 100% 100%, transparent var(--scoop), var(--color-ink-950) calc(var(--scoop) + 0.6px)) 100% 100%;
+  background-size: 51% 51%;
+  background-repeat: no-repeat;
+}
+/* store: a stepwell */
+[data-kind="store"] > .shape {
+  --s: 10px;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3 * var(--s)), calc(100% - var(--s)) calc(100% - 3 * var(--s)), calc(100% - var(--s)) calc(100% - 2 * var(--s)), calc(100% - 2 * var(--s)) calc(100% - 2 * var(--s)), calc(100% - 2 * var(--s)) calc(100% - var(--s)), calc(100% - 3 * var(--s)) calc(100% - var(--s)), calc(100% - 3 * var(--s)) 100%, calc(3 * var(--s)) 100%, calc(3 * var(--s)) calc(100% - var(--s)), calc(2 * var(--s)) calc(100% - var(--s)), calc(2 * var(--s)) calc(100% - 2 * var(--s)), var(--s) calc(100% - 2 * var(--s)), var(--s) calc(100% - 3 * var(--s)), 0 calc(100% - 3 * var(--s)));
+}
+.node[data-kind="store"] { padding-bottom: 2.25rem; }
+/* external: outline only */
+[data-kind="external"] > .shape { background: none; border: 3px solid var(--color-ink-950); }
+.node[data-kind="external"], .node[data-kind="external"] .detail { color: var(--color-ink-950); }
+
+/* ---------- lines ---------- */
+.edge { stroke: var(--color-ink-950); transition: opacity 200ms var(--ease-move); }
+.edge path { stroke-width: 3; }
+.edge .tip { fill: var(--color-ink-950); stroke: none; }
+.edge text {
+  fill: var(--color-ink-950);
+  stroke: none;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+.edge[data-state="dim"] path { opacity: 0.22; }
+.edge[data-state="dim"] text { opacity: 0.8; }
+.edge[data-state="lit"] path[data-line] { stroke-width: 7; }
+/* dashes run the way the data does */
+.edge .flow {
+  stroke: var(--color-cream);
+  stroke-width: 3;
+  stroke-dasharray: 2 12;
+  stroke-linecap: round;
+  animation: flow 700ms linear infinite;
+}
+@keyframes flow { from { stroke-dashoffset: 14; } to { stroke-dashoffset: 0; } }
+
+/* ---------- wide: the grid ---------- */
+@container (min-width: 56rem) {
+  .frame:not([data-cols="5"]) > .board {
+    --layout: wide;
+    max-width: none;
+    padding-left: 0;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    column-gap: var(--gap);
+    row-gap: 2.75rem;
+  }
+  .frame:not([data-cols="5"]) .node { grid-column: var(--col); grid-row: var(--row); min-height: 9.75rem; }
+  .frame:not([data-cols="5"]) .wide { display: block; }
+  .frame:not([data-cols="5"]) .tall { display: none; }
+}
+@container (min-width: 70rem) {
+  [data-cols="5"] > .board {
+    --layout: wide;
+    max-width: none;
+    padding-left: 0;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    column-gap: var(--gap);
+    row-gap: 2.75rem;
+  }
+  [data-cols="5"] .node { grid-column: var(--col); grid-row: var(--row); min-height: 9.75rem; }
+  [data-cols="5"] .wide { display: block; }
+  [data-cols="5"] .tall { display: none; }
+}
+
+/* ---------- key and readout ---------- */
+.foot { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; }
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+}
+.legend .shape { position: static; flex: none; width: 2rem; height: 1.375rem; }
+.legend [data-kind="service"] > .shape { --cut: 6px; }
+.legend [data-kind="model"] > .shape { --scoop: 6px; }
+.legend [data-kind="store"] > .shape { --s: 3px; }
+/* Only where the pointer or the keyboard can trace. The details themselves are always in the nodes. */
+.readout { display: none; }
+.readout strong { font-weight: 600; }
+@media (min-width: 1024px) {
+  .foot { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 2rem; align-items: start; }
+  .readout { display: block; margin-top: -0.2rem; min-height: 4.5em; font-size: 1.125rem; line-height: 1.5; }
+}

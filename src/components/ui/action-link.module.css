@@ -1,0 +1,38 @@
+.action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.5rem 1.5rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.1;
+  isolation: isolate;
+  overflow: clip;
+  /* one corner cut on each diagonal, like a street sign bracket */
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+.action::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateX(-101%);
+  transition: transform 420ms var(--ease-out-expo);
+}
+.label { transition: transform 160ms var(--ease-move); }
+.action:active .label { transform: scale(0.96); }
+.solid { background: var(--color-gulabi); color: var(--color-ink-950); }
+.solid::before { background: var(--color-marigold); }
+.line { background: rgb(255 241 224 / 0.12); color: var(--color-cream); transition: color 200ms; }
+.line::before { background: var(--color-cream); }
+.ink { background: var(--color-ink-950); color: var(--color-cream); }
+.ink::before { background: color-mix(in oklab, var(--color-wall-deep) 68%, var(--color-ink-950)); }
+@media (hover: hover) {
+  .action:hover::before { transform: none; }
+  .line:hover { color: var(--color-ink-950); }
+}
+/* clip-path would cut the outline off, so focus is drawn inside */
+.action:focus-visible { outline: 3px solid var(--color-ink-950); outline-offset: -6px; }
+.line:focus-visible, .ink:focus-visible { outline-color: var(--color-marigold); }

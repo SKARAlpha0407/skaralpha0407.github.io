@@ -1,0 +1,42 @@
+/* Everything in the strip is placed by word: --s and --w are shares of the transcript. */
+.strip { position: relative; height: 15.5rem; }
+.wave { position: absolute; inset: 0 0 auto; width: 100%; height: 7rem; }
+.piece { position: absolute; left: var(--s); width: var(--w); }
+.chunk { height: 2.75rem; top: calc(8rem + var(--lane) * 3.25rem); background: var(--color-lake); color: var(--color-ink-950); overflow: clip; }
+.shared { background: var(--color-marigold); top: 0; bottom: 1.5rem; opacity: 0.24; }
+.sharedOn { composes: shared; opacity: 0.62; }
+.both { position: absolute; inset-block: 0; background: var(--color-marigold); }
+.cut { width: 3px; margin-left: -1.5px; top: 0; bottom: 1.5rem; background: var(--color-violet); }
+.pointer { width: 20px; height: 14px; margin-left: -10px; bottom: 0; background: var(--color-cream); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+.seam { min-height: 17rem; }
+
+/* The page the sound turns into: it runs off the right and bottom edges of the figure. */
+.sheet { position: relative; background: var(--color-lake); color: var(--color-ink-950); }
+.sheet::before { content: ""; position: absolute; z-index: -1; inset: -14px 0 0 14px; background: var(--color-violet); }
+.under { position: relative; z-index: 0; }
+.entry {
+  display: block;
+  width: 100%;
+  field-sizing: content;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  resize: none;
+  border: 0;
+  border-bottom: 2px solid var(--color-ink-950);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 1.125rem;
+  line-height: 1.5;
+}
+.doubtful { background: var(--color-marigold); }
+.check { background: var(--color-ink-950); color: var(--color-cream); }
+.check:focus-visible { outline-color: var(--color-marigold); }
+@media (hover: hover) {
+  .entry:hover { background: rgb(255 241 224 / 0.35); }
+  .check:not(:disabled):hover { background: var(--color-ink-700); color: var(--color-cream); }
+}
+@container (max-width: 19rem) { .seam { min-height: 21rem; } }
+@container (min-width: 42rem) { .seam { min-height: 12rem; } }
+@container (min-width: 56rem) { .seam { min-height: 9.75rem; } }

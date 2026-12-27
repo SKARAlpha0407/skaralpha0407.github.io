@@ -1,0 +1,15 @@
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 2.75rem;
+  font-family: var(--font-hud);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (hover: hover) { .switch:not([aria-disabled="true"]):hover .icon { stroke: var(--color-gulabi); } }
+.switch[aria-disabled="true"] { cursor: help; }
+.icon { width: 1.125rem; height: 1.125rem; margin-right: 0.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.reason { font-size: 1rem; line-height: 1.4; max-width: 36ch; }
