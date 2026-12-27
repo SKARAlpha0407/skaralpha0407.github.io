@@ -2,7 +2,7 @@
 
 Portfolio of Shreyas Kumar Rai (Roy). The page is one night in Jaipur: scrolling moves the sky from sunset to sunrise.
 
-Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS 4, GSAP 3, Lenis and one hand-written WebGL2 shader. There are no stock pictures: the city is drawn in code.
+Next.js 16 (App Router), React 19, strict TypeScript, Tailwind CSS 4, GSAP 3, Lenis and one custom WebGL2 shader. There are no stock pictures: the city is drawn in code.
 
 ## Run it
 

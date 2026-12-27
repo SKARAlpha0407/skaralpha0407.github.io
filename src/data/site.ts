@@ -7,7 +7,7 @@ export const site = {
   city: "Jaipur, India",
   email: "shreyasrai.0407@gmail.com",
   github: "https://github.com/SKARAlpha0407",
-  linkedin: "https://linkedin.com/in/shreyas-rai-97b31b281",
+  linkedin: "https://www.linkedin.com/in/shreyas-rai-lnmiit/",
   /** Set to a file in /public (for example "/shreyas-rai-resume.pdf") to show the download button. */
   resume: null as string | null,
   availability: "Available full-time January to June 2027. Graduating 2027.",
