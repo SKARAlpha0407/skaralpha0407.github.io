@@ -29,7 +29,7 @@ export const kavoshNdcg: Record<NoiseKind, { bm25: number[]; hybrid: number[]; m
 };
 
 /**
- * BTP repository notebooks, 25,000 IMDb test reviews. BERT and FastText are F1.
+ * Notebooks of the sentiment study, 25,000 IMDb test reviews. BERT and FastText are F1.
  * The GloVe notebook saved only accuracy under noise, so GloVe is accuracy throughout
  * (its clean F1 is 0.8569). The figure says so.
  */

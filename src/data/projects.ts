@@ -8,8 +8,8 @@ export const projects: readonly Project[] = [
   {
     slug: "kavosh",
     title: "Kavosh",
-    tagline: "Research copilot",
-    context: "B.Tech project, semester 7",
+    tagline: "Paper search that checks itself",
+    context: "Full-stack AI search, live online",
     period: "2026",
     accent: "gulabi",
     summary:
@@ -22,14 +22,14 @@ export const projects: readonly Project[] = [
       "Rank by meaning and by keywords, then fuse the two lists. Summarise with a language model, but check every summary against its abstract and show which terms could not be found there.",
     architecture: {
       caption:
-        "A FastAPI service gathers candidate papers, fuses two rankings and checks every summary. Papers and vectors are stored, so a repeat search is cheaper.",
+        "A FastAPI service gathers candidate papers, fuses two rankings and checks every summary. Complete answers are stored, so an exact repeat within six hours skips arXiv and the language model.",
       nodes: [
         { id: "ui", label: "Next.js interface", detail: "Ranked list, reader and 3D reading map", col: 0, row: 1, kind: "interface" },
-        { id: "api", label: "FastAPI service", detail: "Runs the search pipeline end to end", col: 1, row: 1, kind: "service" },
+        { id: "api", label: "FastAPI service", detail: "Runs the search pipeline, hosted on Railway", col: 1, row: 1, kind: "service" },
         { id: "arxiv", label: "arXiv API", detail: "Up to 50 candidate papers, paced and cached", col: 2, row: 0, kind: "external" },
         { id: "rank", label: "Hybrid ranking", detail: "MiniLM embeddings and BM25, fused by reciprocal rank", col: 2, row: 1, kind: "model" },
         { id: "llm", label: "Groq LLM", detail: "Summaries eight papers per call, plus a synthesis", col: 2, row: 2, kind: "external" },
-        { id: "db", label: "PostgreSQL and pgvector", detail: "Papers, 384-dimension vectors and stored summaries", col: 3, row: 1, kind: "store" },
+        { id: "db", label: "PostgreSQL and pgvector", detail: "Papers, 384-dimension vectors and saved answers, on Supabase", col: 3, row: 1, kind: "store" },
         { id: "ground", label: "Grounding check", detail: "Share of summary terms found in the abstract", col: 3, row: 2, kind: "service" },
       ],
       edges: [
@@ -41,13 +41,14 @@ export const projects: readonly Project[] = [
         { from: "llm", to: "ground" },
       ],
     },
-    stack: ["FastAPI", "Next.js", "TypeScript", "PostgreSQL", "pgvector", "sentence-transformers", "Groq", "Docker"],
+    stack: ["FastAPI", "Next.js", "TypeScript", "PostgreSQL", "pgvector", "sentence-transformers", "ONNX Runtime", "Groq", "Docker"],
     implementation: [
       "Stored papers are looked up first by cosine similarity over an HNSW index, so repeat topics need fewer calls to arXiv and the language model.",
       "BM25 is written by hand and fused with the dense ranking by reciprocal rank fusion with k = 60.",
       "Summaries are requested eight papers per call and parsed defensively. Failed summaries are never stored.",
       "The reading map links up to 30 papers by abstract similarity, shared categories and shared authors.",
-      "Metrics and health endpoints report latency by stage, cache hit rate and model calls saved.",
+      "The website runs on Vercel, the API on Railway and the database on Supabase. Two new searches on the live API took 11 and 14 seconds, and an exact repeat under one.",
+      "The database was moved in one transaction that commits only if every row matches the original.",
     ],
     decisions: [
       {
@@ -57,6 +58,10 @@ export const projects: readonly Project[] = [
       {
         choice: "Make the embedding model a setting",
         why: "Swapping models by config meant the live app and the benchmark could run the same code.",
+      },
+      {
+        choice: "Run the model without PyTorch in production",
+        why: "The free server has 512 MB, and with PyTorch the API used 556 MB. The same model on ONNX Runtime gives matching vectors, and the API peaked at 396 MB with three searches at once.",
       },
       {
         choice: "Drop F1 when calibrating the cache",
@@ -69,15 +74,15 @@ export const projects: readonly Project[] = [
         label: "Loss in nDCG@10 when half the query words are unfamiliar: dense search alone, then fused with BM25",
         source: "816 arXiv papers, 5 noise seeds",
       },
-      { value: "5 systems", label: "Benchmarked under character, dropout and unfamiliar-word noise", source: "eval/results in the repository" },
-      { value: "60+ tests", label: "Run offline, with external services stubbed", source: "tests in the repository" },
+      { value: "10 systems", label: "Benchmarked under character, dropout and unfamiliar-word noise", source: "eval/results in the repository" },
+      { value: "80+ tests", label: "Run offline, with external services stubbed", source: "tests in the repository" },
     ],
     caveat:
-      "Among these five systems, BM25 alone still scored highest. The queries were paper titles, which share words with their abstracts, so this test favours exact matching.",
+      "BM25 alone still beat the hybrid that the app uses. The queries were paper titles, which share words with their abstracts, so this test favours exact matching.",
     links: [
-      { label: "Code", href: "https://github.com/SKARAlpha0407/BTP_SEM_07" },
-      { label: "Full report", href: "https://github.com/SKARAlpha0407/BTP_SEM_07/blob/main/REPORT.md" },
-      { label: "Live demo", href: null, note: "Not public yet. The search backend still runs on my laptop." },
+      { label: "Code", href: "https://github.com/SKARAlpha0407/kavosh" },
+      { label: "Full report", href: "https://github.com/SKARAlpha0407/kavosh/blob/main/REPORT.md" },
+      { label: "Live demo", href: "https://kavosh-app.vercel.app" },
     ],
   },
   {
